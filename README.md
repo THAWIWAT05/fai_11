@@ -6,6 +6,7 @@
 
 เว็บfai:
 https://fai-11.onrender.com/
+
 วิธีแก้ช่องใส่รหัส (บรรทัดที่ 33)
 src/components/ui/OtpInput.jsx
 
