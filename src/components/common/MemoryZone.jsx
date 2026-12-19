@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
-import { GiftSection } from "../features";
+import { GiftSection, LilyBouquet } from "../features";
 import { OtpInput } from "../ui";
 import { _otp } from "../../assets/mock/mock";
 
@@ -36,14 +36,17 @@ const MemoryZone = forwardRef(
             {!isOpen ? (
                 <OtpInput otp={otp} setOtp={setOtp} />
             ) : (
-                <GiftSection
-                    isOpenBox={isOpenBox}
-                    setIsOpenBox={setIsOpenBox}
-                    deleteBox={deleteBox}
-                    openModal={openModal}
-                    data={data}
-                    youtube={youtube}
-                />
+                <div className="relative">
+                    <LilyBouquet />
+                    <GiftSection
+                        isOpenBox={isOpenBox}
+                        setIsOpenBox={setIsOpenBox}
+                        deleteBox={deleteBox}
+                        openModal={openModal}
+                        data={data}
+                        youtube={youtube}
+                    />
+                </div>
             )}
         </motion.div>
     )
