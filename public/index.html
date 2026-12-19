@@ -104,27 +104,6 @@
             }
 
             /* ปุ่มเล่นเพลง */
-            #music-btn {
-                position: fixed;
-                bottom: 30px;
-                left: 50%;
-                transform: translateX(-50%);
-                background: #ff4d94;
-                color: white;
-                font-size: 20px;
-                padding: 12px 24px;
-                border: none;
-                border-radius: 30px;
-                cursor: pointer;
-                opacity: 0;
-                transition: opacity 1s ease-in-out, transform 0.3s;
-                z-index: 50;
-            }
-
-            #music-btn:hover {
-                transform: translateX(-50%) scale(1.1);
-                background: #ff66aa;
-            }
         </style>
 
         <script>
@@ -152,8 +131,6 @@
             <div id="intro"></div>
     </div>
 
-    <button id="music-btn"></button>
-    <audio id="bg-music" src="%PUBLIC_URL%/music.mp3"></audio>
 
     <script>
         const messages = [
@@ -165,8 +142,6 @@
 
             const overlay = document.getElementById("overlay");
             const intro = document.getElementById("intro");
-            const musicBtn = document.getElementById("music-btn");
-            const bgMusic = document.getElementById("bg-music");
             let index = 0;
 
             function showMessage() {
@@ -185,7 +160,6 @@
                         overlay.style.display = "none";
                         startHearts();
                         startBalloons();
-                        showMusicButton();
                     }, 1500);
                 }
             }
@@ -221,17 +195,6 @@
             function startBalloons() {
                 setInterval(showBalloon, 2000);
             }
-
-            // ปุ่มเพลง
-            function showMusicButton() {
-                musicBtn.style.opacity = 1;
-            }
-
-            musicBtn.addEventListener("click", () => {
-                bgMusic.play();
-                musicBtn.textContent = "";
-                musicBtn.style.background = "";
-            });
 
             window.onload = function () {
                 showMessage();
