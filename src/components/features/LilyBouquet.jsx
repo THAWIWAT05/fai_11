@@ -8,7 +8,12 @@ const HIDE_AFTER_END_MS = 0;
 // เบราว์เซอร์ที่รองรับ WebM alpha จะใช้ .webm (พื้นหลังโปร่งใส)
 // เบราว์เซอร์ที่ไม่รองรับจะใช้ .mp4 แทน โดยใช้ mix-blend-mode: screen ให้พื้นดำกลืนหาย
 const supportsWebmAlpha = () => {
-    if (typeof document === "undefined") return true;
+    if (typeof navigator === "undefined") return true;
+    // iPhone / iPad / Mac Safari และทุกเบราว์เซอร์บน iOS (ใช้เครื่องยนต์ WebKit) เล่น WebM แต่ไม่รองรับ alpha
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+    if (isIOS || isSafari) return false;
     const v = document.createElement("video");
     return v.canPlayType('video/webm; codecs="vp9"') !== "";
 };
