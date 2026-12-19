@@ -1,4 +1,5 @@
 import React, { memo, Suspense } from "react";
+import Confetti from "./Confetti";
 import { giftAlbums } from "../../assets/mock/mock";
 import { LottieFrame, SwiperCarousel } from "../ui";
 import { FloatingStars } from "../common";
@@ -80,6 +81,7 @@ const GiftSection = memo(
                         </div>
                     </div>
                 </div>
+                {isOpenBox && <Confetti />}
             </div>
         );
     }
