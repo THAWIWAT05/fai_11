@@ -18,6 +18,7 @@ import {
     SwiperCarousel,
 } from "./components/ui";
 import { FloatingHeader, MemoryZone } from "./components/common";
+import { MiraaBouquet } from "./components/features";
 import { AnimatedSection } from "./utils";
 import useDetectDevTools from "./hooks/useDetectDevTools";
 
@@ -66,6 +67,7 @@ function App() {
 
     return (
         <div>
+            <MiraaBouquet />
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -86,7 +88,9 @@ function App() {
                             image: _floatingImageFirst,
                         }}
                     />
-                    <SwiperCarousel data={_albums} onImageClick={openModal} />
+                    <div id="album-anchor">
+                        <SwiperCarousel data={_albums} onImageClick={openModal} />
+                    </div>
                     <AnimatedSection
                         ref={playerRef}
                         isInView={isInViewPlayerRef}
